@@ -1,59 +1,65 @@
-# EfyMotors
+# EFY Motors — site web
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.2.
+Frontend du site d'EFY Motors, vendeur de véhicules au Cameroun : catalogue de véhicules avec filtres, fiche détaillée et véhicules similaires, avis clients, services, tarifs, blog, formulaire de contact et assistant conversationnel.
 
-## Development server
+**Pile technique :** Angular 21 (composants autonomes, routage), SCSS et thème Bootstrap, CoreUI, Chart.js et ApexCharts, EmailJS, SweetAlert2.
 
-To start a local development server, run:
+## Pages
 
-```bash
-ng serve
-```
+| Route | Page |
+| --- | --- |
+| `/` | Accueil : recherche de véhicule, véhicules vedettes, ajouts récents, présentation |
+| `/cars` | Catalogue filtrable |
+| `/cars/:id` | Fiche d'un véhicule, avis et véhicules similaires |
+| `/services` | Services (financement, après-vente…) |
+| `/pricing` | Tarifs |
+| `/blog` | Articles |
+| `/about` | Présentation de l'entreprise |
+| `/contact` | Formulaire de contact |
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Composants partagés : en-tête, pied de page, carte véhicule, chargement, bascule thème clair / sombre et chatbot.
 
-## Code scaffolding
+## Backend attendu
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Le site consomme une API REST dont l'adresse est définie dans [src/environments/environment.ts](src/environments/environment.ts) (`apiUrl`). Routes utilisées par [api.service.ts](src/app/services/api.service.ts) :
 
-```bash
-ng generate component component-name
-```
+| Route | Usage |
+| --- | --- |
+| `GET /vehicles` | Catalogue, avec filtres en paramètres |
+| `GET /vehicles/featured` | Véhicules vedettes |
+| `GET /vehicles/{id}`, `GET /vehicles/{id}/similar` | Fiche et suggestions |
+| `GET /reviews` | Avis clients |
+| `POST /contact` | Message du formulaire de contact |
+| `POST /chat/ask` | Questions posées au chatbot |
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Le formulaire de contact peut aussi envoyer un e-mail directement depuis le navigateur avec EmailJS ([email.service.ts](src/app/services/email.service.ts)).
 
-```bash
-ng generate --help
-```
+## Démarrage
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Avec Node.js 20 ou plus récent :
 
 ```bash
-ng test
+npm install
+npm start        # ng serve, http://localhost:4200
 ```
 
-## Running end-to-end tests
+| Commande | Rôle |
+| --- | --- |
+| `npm start` | Serveur de développement |
+| `npm run build` | Build de production dans `dist/` |
+| `npm run watch` | Build continu en mode développement |
+| `npm test` | Tests unitaires |
 
-For end-to-end (e2e) testing, run:
+## Organisation du dépôt
 
-```bash
-ng e2e
+```text
+src/app/features/   Une page par dossier (home, cars, car-single, services, pricing, blog, about, contact)
+src/app/shared/     Composants réutilisables (header, footer, car-card, chatbot, loader, theme-toggle)
+src/app/services/   Accès à l'API, e-mail, authentification, alertes
+src/app/core/       Animations au défilement
+src/assets/         Styles du thème, polices d'icônes, images
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Auteur
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Vaneck Minla'a Dongmo Mintidem, étudiant ingénieur à l'Université de Technologie de Troyes, orienté DevOps et Cloud.
